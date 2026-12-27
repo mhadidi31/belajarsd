@@ -9,13 +9,13 @@
     tulis: 'Menulis dan menebalkan garis',
     baca: 'Belajar membaca',
     hitung: 'Belajar berhitung',
-    inggris: 'Belajar bahasa Inggris',
-    hijaiyah: 'Belajar huruf hijaiyah dan bahasa Arab',
-    coding: 'Latihan coding dan logika',
-    flashcard: 'Kartu belajar flashcard',
-    kinder: 'Buku kerja dan lembar latihan TK',
-    hiasan: 'Poster dan hiasan kelas',
-    lain: 'Lembar kerja lainnya'
+    inggris: 'Ayo belajar bahasa Inggris!',
+    hijaiyah: 'Ayo belajar huruf hijaiyah!',
+    coding: 'Ayo belajar coding dan logika!',
+    flashcard: 'Kartu belajar untuk kamu!',
+    kinder: 'Buku kerja dan latihan untuk anak TK!',
+    hiasan: 'Poster dan hiasan kelas!',
+    lain: 'Lembar kerja lainnya!'
   };
 
   const CAT = {};

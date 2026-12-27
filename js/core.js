@@ -178,6 +178,14 @@
 
   /* ---------- Suara Bicara (klip suara anak + Web Speech API cadangan) ---------- */
   const CLIPS = {
+    'Lembar kerja dan flashcard': 'audio/mat_home.mp3',
+    'Ayo belajar bahasa Inggris!': 'audio/mat_inggris.mp3',
+    'Ayo belajar huruf hijaiyah!': 'audio/mat_hijaiyah.mp3',
+    'Ayo belajar coding dan logika!': 'audio/mat_coding.mp3',
+    'Kartu belajar untuk kamu!': 'audio/mat_flashcard.mp3',
+    'Buku kerja dan latihan untuk anak TK!': 'audio/mat_kinder.mp3',
+    'Poster dan hiasan kelas!': 'audio/mat_hiasan.mp3',
+    'Lembar kerja lainnya!': 'audio/mat_lain.mp3',
     'Halo teman kecil! Mau belajar apa hari ini? Pilih gambar ya.': 'audio/halo.mp3',
     'Ayo mewarnai! Pilih warna kesukaanmu.': 'audio/mewarnai.mp3',
     'Belajar membaca': 'audio/baca.mp3',
