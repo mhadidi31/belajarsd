@@ -1,8 +1,9 @@
-/* Service Worker: cache-first agar aplikasi bisa dipakai offline */
-const CACHE = 'belajarsd-v4';
-const AUDIO = [
-  'halo','mewarnai','baca','hitung','tulis','logika','tarik','cerita','pola','dengar','labirin','puzzle','simulasi','stiker','benar','hebat','coba','reward','orangtua','ayo_tulis','ayo_huruf','ayo_bentuk','home','suara_on','musik_on','musik_off','sertifikat','labirin_ok','bintang','ayo_mulai','c01','c02','c03','c05','c06','c07','c08','c09','c10','c11','c12','c14','c15','c16','c17','c18','c19','c21','c22','c23','c24','c25','c26','c27','c28','c29','c30','c31','c32','c33','c34','c35','c36','c37','c38','c40','c41','c42','c43','c43','c44','c44','c45','c45','c46','c46'
-].map(n => './audio/' + n + '.mp3');
+/* Service Worker: aplikasi tetap bisa dipakai offline, tapi versi baru langsung terpasang */
+const CACHE = 'belajarsd-v5';
+const AUDIO = [...new Set([
+  'halo','mewarnai','baca','hitung','tulis','logika','tarik','cerita','pola','dengar','labirin','puzzle','simulasi','stiker','benar','hebat','coba','reward','orangtua','ayo_tulis','ayo_huruf','ayo_bentuk','home','suara_on','musik_on','musik_off','sertifikat','labirin_ok','bintang','ayo_mulai',
+  'c01','c02','c03','c05','c06','c07','c08','c09','c10','c11','c12','c14','c15','c16','c17','c18','c19','c21','c22','c23','c24','c25','c26','c27','c28','c29','c30','c31','c32','c33','c34','c35','c36','c37','c38','c40','c41','c42','c43','c44','c45','c46'
+])].map(n => './audio/' + n + '.mp3');
 const ASSETS = [
   './',
   './index.html',
@@ -31,17 +32,23 @@ const ASSETS = [
   './icons/apple-touch-icon.png'
 ].concat(AUDIO);
 
+/* HTML, JS, CSS, manifest: selalu cek jaringan dulu supaya pembaruan cepat sampai.
+   Gambar, font, audio: ambil dari cache (hemat kuota & cepat). */
+const FRESH = /\.(?:html|js|css|webmanifest|json)$/i;
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
@@ -51,19 +58,37 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
+  const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || FRESH.test(url.pathname);
+
+  if (isPage) {
+    /* network-first, fallback cache saat offline */
+    event.respondWith(
+      fetch(req, { cache: 'no-store' }).then((res) => {
         if (res && res.status === 200 && res.type === 'basic') {
           const clone = res.clone();
           caches.open(CACHE).then((c) => c.put(req, clone));
         }
         return res;
-      }).catch(() => {
-        if (req.mode === 'navigate') return caches.match('./index.html');
-        return new Response('', { status: 504, statusText: 'Offline' });
-      });
+      }).catch(() =>
+        caches.match(req, { ignoreSearch: true }).then((cached) =>
+          cached || (req.mode === 'navigate' ? caches.match('./index.html') : new Response('', { status: 504, statusText: 'Offline' }))
+        )
+      )
+    );
+    return;
+  }
+
+  /* aset statis: cache-first + perbarui di belakang layar */
+  event.respondWith(
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
+      const net = fetch(req).then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, clone));
+        }
+        return res;
+      }).catch(() => cached || new Response('', { status: 504, statusText: 'Offline' }));
+      return cached || net;
     })
   );
 });
