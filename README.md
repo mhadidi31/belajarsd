@@ -40,7 +40,7 @@ index.html
 manifest.webmanifest
 sw.js
 css/style.css
-audio/           # 72 klip suara anak (MP3, ±1,8 MB) — ikut di-cache service worker
+audio/           # 226 klip suara anak (MP3, ±4,8 MB) — ikut di-cache service worker
 fonts/           # Baloo 2 600/700/800 (woff2, di-host sendiri)
 js/core.js       # namespace BS: Store, Sound, Voice, UI, Router, confetti, parental gate
 js/coloring.js   # modul Mewarnai

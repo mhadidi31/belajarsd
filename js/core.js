@@ -250,15 +250,168 @@
     'Benar! Kamu sudah membaca cerita sampai selesai!': 'audio/c44.mp3',
     'Hebat! Kamu dapat bintang karena sudah membaca cerita!': 'audio/c45.mp3',
     'Hebat! Tulisanmu makin rapi!': 'audio/c46.mp3',
-    'Hebat! Kamu bisa membandingkan banyak benda!': 'audio/c43.mp3',
-    'Ayo belajar suku kata. Pilih huruf, lalu pilih vokal.': 'audio/c44.mp3',
-    'Sentuh gambar untuk mewarnai': 'audio/c45.mp3',
-    'Hebat! Kamu pintar mencocokkan bentuk!': 'audio/c46.mp3'
+    'Hebat! Kamu bisa membandingkan banyak benda!': 'audio/n001.mp3',
+    'Ayo belajar suku kata. Pilih huruf, lalu pilih vokal.': 'audio/n002.mp3',
+    'Sentuh gambar untuk mewarnai': 'audio/n003.mp3',
+    'Hebat! Kamu pintar mencocokkan bentuk!': 'audio/n004.mp3',
+    'nol': 'audio/t100.mp3',
+    'satu': 'audio/t101.mp3',
+    'dua': 'audio/t102.mp3',
+    'tiga': 'audio/t103.mp3',
+    'empat': 'audio/t104.mp3',
+    'lima': 'audio/t105.mp3',
+    'enam': 'audio/t106.mp3',
+    'tujuh': 'audio/t107.mp3',
+    'delapan': 'audio/t108.mp3',
+    'sembilan': 'audio/t109.mp3',
+    'sepuluh': 'audio/t110.mp3',
+    'sebelas': 'audio/t111.mp3',
+    'dua belas': 'audio/t112.mp3',
+    'tiga belas': 'audio/t113.mp3',
+    'empat belas': 'audio/t114.mp3',
+    'lima belas': 'audio/t115.mp3',
+    'enam belas': 'audio/t116.mp3',
+    'tujuh belas': 'audio/t117.mp3',
+    'delapan belas': 'audio/t118.mp3',
+    'sembilan belas': 'audio/t119.mp3',
+    'dua puluh': 'audio/t120.mp3',
+    'Kucing': 'audio/t121.mp3',
+    'Anjing': 'audio/t122.mp3',
+    'Gajah': 'audio/t123.mp3',
+    'Singa': 'audio/t124.mp3',
+    'Kelinci': 'audio/t125.mp3',
+    'Ikan': 'audio/t126.mp3',
+    'Kupu-kupu': 'audio/t127.mp3',
+    'Lebah': 'audio/t128.mp3',
+    'Apel': 'audio/t129.mp3',
+    'Pisang': 'audio/t130.mp3',
+    'Mobil': 'audio/t131.mp3',
+    'Bus': 'audio/t132.mp3',
+    'Bola': 'audio/t133.mp3',
+    'Buku': 'audio/t134.mp3',
+    'Pohon': 'audio/t135.mp3',
+    'Payung': 'audio/t136.mp3',
+    'Susu': 'audio/t137.mp3',
+    'Rumah': 'audio/t138.mp3',
+    'Lingkaran': 'audio/t139.mp3',
+    'Persegi': 'audio/t140.mp3',
+    'Segitiga': 'audio/t141.mp3',
+    'Bintang': 'audio/t142.mp3',
+    'Hati': 'audio/t143.mp3',
+    'Merah': 'audio/t144.mp3',
+    'Jingga': 'audio/t145.mp3',
+    'Kuning': 'audio/t146.mp3',
+    'Hijau': 'audio/t147.mp3',
+    'Biru': 'audio/t148.mp3',
+    'Ungu': 'audio/t149.mp3',
+    'Pink': 'audio/t150.mp3',
+    'Coklat': 'audio/t151.mp3',
+    'Hitam': 'audio/t152.mp3',
+    'Putih': 'audio/t153.mp3',
+    'Toska': 'audio/t154.mp3',
+    'Oranye': 'audio/t155.mp3',
+    'Bagus sekali!': 'audio/t156.mp3',
+    'Mana': 'audio/t157.mp3',
+    'Huruf': 'audio/t158.mp3',
+    'Mewarnai': 'audio/t159.mp3',
+    'Kamu punya': 'audio/t160.mp3',
+    'tambah': 'audio/t161.mp3',
+    'dikurangi': 'audio/t162.mp3',
+    'berapa': 'audio/t163.mp3',
+    'Cari bayangan yang sama dengan': 'audio/t164.mp3',
+    'Itu bayangan': 'audio/t165.mp3',
+    'a': 'audio/t166.mp3',
+    'be': 'audio/t167.mp3',
+    'ce': 'audio/t168.mp3',
+    'de': 'audio/t169.mp3',
+    'e': 'audio/t170.mp3',
+    'ef': 'audio/t171.mp3',
+    'ge': 'audio/t172.mp3',
+    'ha': 'audio/t173.mp3',
+    'i': 'audio/t174.mp3',
+    'je': 'audio/t175.mp3',
+    'ka': 'audio/t176.mp3',
+    'el': 'audio/t177.mp3',
+    'em': 'audio/t178.mp3',
+    'en': 'audio/t179.mp3',
+    'o': 'audio/t180.mp3',
+    'pe': 'audio/t181.mp3',
+    'ki': 'audio/t182.mp3',
+    'er': 'audio/t183.mp3',
+    'es': 'audio/t184.mp3',
+    'te': 'audio/t185.mp3',
+    'u': 'audio/t186.mp3',
+    've': 'audio/t187.mp3',
+    'we': 'audio/t188.mp3',
+    'eks': 'audio/t189.mp3',
+    'ye': 'audio/t190.mp3',
+    'zet': 'audio/t191.mp3',
+    'Cicak': 'audio/t192.mp3',
+    'Domba': 'audio/t193.mp3',
+    'Es': 'audio/t194.mp3',
+    'Foto': 'audio/t195.mp3',
+    'Harimau': 'audio/t196.mp3',
+    'Jeruk': 'audio/t197.mp3',
+    'Lampu': 'audio/t198.mp3',
+    'Meja': 'audio/t199.mp3',
+    'Nasi': 'audio/t200.mp3',
+    'Ombak': 'audio/t201.mp3',
+    'Quran': 'audio/t202.mp3',
+    'Roti': 'audio/t203.mp3',
+    'Sepatu': 'audio/t204.mp3',
+    'Topi': 'audio/t205.mp3',
+    'Ular': 'audio/t206.mp3',
+    'Vas': 'audio/t207.mp3',
+    'Wortel': 'audio/t208.mp3',
+    'Xilofon': 'audio/t209.mp3',
+    'Yoyo': 'audio/t210.mp3',
+    'Zebra': 'audio/t211.mp3',
+    'Warna': 'audio/g001.mp3',
+    'Ada': 'audio/g002.mp3',
+    'benda': 'audio/g003.mp3',
+    'Seperti': 'audio/g004.mp3',
+    'untuk': 'audio/g005.mp3',
+    'jadi': 'audio/g006.mp3',
+    'sudah rapi': 'audio/g007.mp3',
+    'Tebalkan garisnya': 'audio/g008.mp3',
+    'Benar sekali!': 'audio/g009.mp3',
+    'Ayo': 'audio/g010.mp3',
+    'Sekarang': 'audio/g011.mp3',
+    'Coba lagi': 'audio/g012.mp3',
+    'Pilih': 'audio/g013.mp3',
+    'Sentuh': 'audio/g014.mp3',
+    'sudah': 'audio/g015.mp3',
+    'pintar': 'audio/g016.mp3',
+    'sekali': 'audio/g017.mp3',
+    'kamu': 'audio/g018.mp3',
+    'bisa': 'audio/g019.mp3',
+    'menghitung': 'audio/g020.mp3',
+    'sampai': 'audio/g021.mp3',
+    'Hebat!': 'audio/g022.mp3',
+    'Semua': 'audio/g023.mp3',
+    'warna': 'audio/g024.mp3',
+    'gambar': 'audio/g025.mp3',
+    'ini': 'audio/g026.mp3',
+    'itu': 'audio/g027.mp3',
+    'ada': 'audio/g028.mp3',
+    'lagi': 'audio/g029.mp3',
+    'berapa banyak': 'audio/g030.mp3',
+    'hasilnya': 'audio/g031.mp3',
+    'Garis lurus': 'audio/h001.mp3',
+    'Garis tegak': 'audio/h002.mp3',
+    'Garis miring': 'audio/h003.mp3',
+    'Garis zig zag': 'audio/h004.mp3',
+    'Garis lengkung': 'audio/h005.mp3',
+    'Angka': 'audio/h006.mp3',
+    'ditambah': 'audio/h007.mp3',
   };
 
   const Voice = {
     voice: null,
     audio: null,
+    gen: 0,           /* penanda giliran: hanya permintaan terbaru yang boleh bersuara */
+    _tm: null,
+    _pre: [],
     clips: CLIPS,
     supported: typeof window !== 'undefined' && 'speechSynthesis' in window,
     init() {
@@ -275,47 +428,106 @@
       speechSynthesis.onvoiceschanged = pick;
     },
     preload() {
-      Object.keys(CLIPS).forEach(k => { const a = new Audio(); a.preload = 'auto'; a.src = CLIPS[k]; });
+      /* hangatkan beberapa klip yang paling sering dipakai (jangan semua: hemat RAM HP) */
+      if (this._pre.length) return;
+      ['halo','mewarnai','baca','hitung','benar','hebat','reward','coba'].forEach(k => {
+        if (!CLIPS[k]) return;
+        const a = new Audio();
+        a.preload = 'auto';
+        a.src = CLIPS[k];
+        this._pre.push(a);
+      });
     },
     speak(text, opts) {
       if (!Store.data.settings.voice) return;
       opts = opts || {};
       const key = String(text || '').trim();
-      let clip = CLIPS[key];
-      if (!clip) {
-        /* kalau kalimatnya dinamis (mis. "Benar! Itu bayangan ..."), pakai klip terpanjang yang cocok awalnya */
-        let best = '';
-        Object.keys(CLIPS).forEach(k => { if (k.length >= 12 && key.indexOf(k) === 0 && k.length > best.length) best = k; });
-        if (best) clip = CLIPS[best];
-      }
-      this.stop();
-      if (clip) {
-        try {
-          this.audio = new Audio(clip);
-          const p = this.audio.play();
-          if (p && p.catch) p.catch(() => { this._tts(key, opts); });
-          return;
-        } catch (e) {}
-      }
-      this._tts(key, opts);
+      if (!key) return;
+      const my = ++this.gen;            /* batalkan suara sebelumnya */
+      this._silence();
+      const list = this._resolve(key);
+      if (list && list.length) { this._playList(list, my, key, opts); return; }
+      this._tts(key, opts, my);
     },
-    _tts(text, opts) {
+    _keys() {
+      if (!this._kl) this._kl = Object.keys(CLIPS).sort((a, b) => b.length - a.length);
+      return this._kl;
+    },
+    /* ubah kalimat jadi deretan klip: cocok utuh dulu, lalu potong per kata
+       (mis. "Benar! Kucing" -> klip "Benar!" + klip "Kucing") */
+    _resolve(text) {
+      if (CLIPS[text]) return [CLIPS[text]];
+      const keys = this._keys();
+      const low = text.toLowerCase();
+      const out = [];
+      let i = 0, matched = 0, guard = 0;
+      while (i < low.length && out.length < 6 && guard++ < 40) {
+        const rest = low.slice(i);
+        const k = keys.find(k => k.length >= 2 && rest.indexOf(k.toLowerCase()) === 0);
+        if (k) { out.push(CLIPS[k]); matched += k.length; i += k.length; }
+        else {
+          const sp = low.indexOf(' ', i);
+          if (sp === -1) break;
+          i = sp + 1;
+        }
+      }
+      if (!out.length) return null;
+      const total = low.replace(/\s+/g, ' ').length || 1;
+      return (matched / total >= 0.6) ? out : null;
+    },
+    _playList(list, my, text, opts) {
+      let idx = 0;
+      const step = () => {
+        if (my !== this.gen || idx >= list.length) return;
+        const a = this.audio || (this.audio = new Audio());
+        a.onerror = () => { if (my === this.gen) { idx++; step(); } };
+        a.onended = () => { if (my === this.gen) { idx++; step(); } };
+        a.src = list[idx];
+        try { a.currentTime = 0; } catch (e) {}
+        const p = a.play();
+        if (p && p.catch) p.catch(() => {
+          if (my !== this.gen) return;
+          if (idx === 0) this._tts(text, opts, my);      /* autoplay diblokir -> pakai TTS */
+          else { idx++; step(); }
+        });
+      };
+      step();
+    },
+    _tts(text, opts, my) {
       if (!this.supported || !text) return;
-      try {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'id-ID';
-        if (this.voice) u.voice = this.voice;
-        /* suara ceria seperti anak-anak: nada lebih tinggi, tempo santai */
-        u.rate = opts.rate || 0.98;
-        u.pitch = opts.pitch || 1.4;
-        u.volume = 1;
-        speechSynthesis.speak(u);
-      } catch (e) {}
+      if (my == null) my = this.gen;
+      if (my !== this.gen) return;
+      /* hentikan dulu semua ucapan yang masih mengantre, baru bicara setelah benar-benar bersih */
+      try { speechSynthesis.cancel(); } catch (e) {}
+      clearTimeout(this._tm);
+      this._tm = setTimeout(() => {
+        if (my !== this.gen) return;
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'id-ID';
+          if (this.voice) u.voice = this.voice;
+          /* suara ceria seperti anak-anak: nada tinggi, tempo cepat */
+          u.rate = opts.rate || 1.02;
+          u.pitch = opts.pitch || 1.8;
+          u.volume = 1;
+          speechSynthesis.speak(u);
+        } catch (e) {}
+      }, 90);
+    },
+    /* bicara setelah jeda; otomatis dibatalkan bila pengguna pindah halaman */
+    later(text, ms) {
+      clearTimeout(this._tm2);
+      this._tm2 = setTimeout(() => this.speak(text), ms || 400);
+    },
+    _silence() {
+      clearTimeout(this._tm);
+      clearTimeout(this._tm2);
+      if (this.audio) { try { this.audio.pause(); } catch (e) {} }
+      if (this.supported) { try { speechSynthesis.cancel(); } catch (e) {} }
     },
     stop() {
-      if (this.audio) { try { this.audio.pause(); } catch (e) {} this.audio = null; }
-      if (this.supported) { try { speechSynthesis.cancel(); } catch (e) {} }
+      this.gen++;
+      this._silence();
     }
   };
 

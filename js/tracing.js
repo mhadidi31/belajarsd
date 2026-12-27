@@ -255,6 +255,6 @@
     });
 
     load();
-    setTimeout(() => Voice.speak('Ayo menulis! Tebalkan garis putus-putus dengan jarimu.'), 500);
+    Voice.later('Ayo menulis! Tebalkan garis putus-putus dengan jarimu.', 500);
   });
 })();

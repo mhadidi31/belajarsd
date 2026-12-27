@@ -5,8 +5,8 @@
 
   const BANK = [
     { q: 'Huruf pertama dari kata BOLA adalah…', o: ['B', 'P', 'D'], a: 0 },
-    { q: '2 + 3 = ?', o: ['4', '5', '6'], a: 1 },
-    { q: '5 − 2 = ?', o: ['2', '3', '4'], a: 1 },
+    { q: '2 + 3 = ?', say: 'dua tambah tiga, berapa?', o: ['4', '5', '6'], a: 1 },
+    { q: '5 − 2 = ?', say: 'lima dikurangi dua, berapa?', o: ['2', '3', '4'], a: 1 },
     { q: 'Bentuk bola adalah…', o: ['⚪ Lingkaran', '⬛ Persegi', '🔺 Segitiga'], a: 0 },
     { q: 'Warna pisang adalah…', o: ['🍌 Kuning', '🍎 Merah', '🫐 Biru'], a: 0 },
     { q: 'Matahari terbit saat waktu…', o: ['🌅 Pagi', '🌞 Siang', '🌙 Malam'], a: 0 },
@@ -79,7 +79,7 @@
         UI.el('p', { class: 'quiz-q', text: item.q }),
         grid
       ]));
-      Voice.speak(item.q);
+      Voice.speak(item.say || item.q);
     }
 
     function selesai() {

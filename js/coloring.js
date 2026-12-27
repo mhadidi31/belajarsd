@@ -302,6 +302,6 @@
     root.appendChild(UI.el('p', { class: 'hint center', text: 'Pilih warna, lalu sentuh gambar untuk mewarnai. Pilih Kuas untuk menggambar bebas.' }));
 
     loadTemplate(0);
-    setTimeout(() => Voice.speak('Ayo mewarnai! Pilih warna kesukaanmu.'), 400);
+    Voice.later('Ayo mewarnai! Pilih warna kesukaanmu.', 400);
   });
 })();

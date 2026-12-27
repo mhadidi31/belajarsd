@@ -128,7 +128,7 @@
     ]);
     root.appendChild(extra);
 
-    setTimeout(() => Voice.speak('Halo teman kecil! Mau belajar apa hari ini? Pilih gambar ya.'), 350);
+    Voice.later('Halo teman kecil! Mau belajar apa hari ini? Pilih gambar ya.', 350);
   });
 
   /* ---------- BUKU STIKER ---------- */
