@@ -39,6 +39,8 @@
         stars: 0,
         stickers: [],
         stats: {},          // mod -> {plays, correct, total, last}
+        daily: { lastClaim: null, streak: 0 },   // hadiah harian
+        time: {},           // 'YYYY-MM-DD' -> { __total: detik, mod: detik }
         settings: { music: true, voice: true },
         created: new Date().toISOString()
       };
@@ -50,6 +52,8 @@
         if (!this.data.settings) this.data.settings = { music: true, voice: true };
         if (!this.data.stats) this.data.stats = {};
         if (!Array.isArray(this.data.stickers)) this.data.stickers = [];
+        if (!this.data.daily) this.data.daily = { lastClaim: null, streak: 0 };
+        if (!this.data.time) this.data.time = {};
       } catch (e) {
         this.data = this.defaults();
       }

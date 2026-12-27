@@ -14,9 +14,17 @@ Aplikasi web edukasi interaktif **PWA (Progressive Web App)** untuk anak usia **
 | ✏️ Menulis & Menebalkan | Tracing garis (lurus, tegak, miring, zig-zag, lengkung, lingkaran), huruf A–Z (kapital & kecil), angka 0–9, dengan penilaian ketepatan |
 | 🧠 Logika & Persiapan Sekolah | 5 bentuk geometri, cocokkan bayangan, waktu (pagi/siang/malam) & kebiasaan baik + kuis |
 | 🧩 Tarik Garis | Cocokkan pasangan dengan menarik garis: angka↔jumlah bintang, bentuk↔benda, hewan↔makanan, huruf besar↔kecil, warna↔benda |
+| 📖 Cerita Bersuara | 3 cerita pendek (6 halaman) dibacakan otomatis, ilustrasi besar, 1 pertanyaan pemahaman di akhir |
+| 🔁 Pola & Urutan | Lanjutkan pola gambar AB-AB, AA-BB, ABC-ABC (18 pola) dengan 3 pilihan |
+| 🎧 Kuis Dengar | 6 soal per sesi: dengar nama benda/hewan, pilih gambarnya (18 kosakata) |
+| 🌽 Labirin | Ikuti jalan dari 🐭 ke 🧀 dengan jari — 3 labirin (melengkung, zigzag, berputar) |
+| 🧩 Puzzle Gambar | Susun gambar jadi utuh — mode 4 potong dan 9 potong, 6 gambar |
+| 🎓 Simulasi Masuk SD | 10 soal campuran (huruf, angka, bentuk, warna, kebiasaan) + sertifikat bertanda nama anak |
 
 ### Gamifikasi & orang tua
 - ⭐ **Bintang & 24 stiker** — didapat setiap menyelesaikan sesi; dilihat di **Buku Stikerku**.
+- 🎁 **Hadiah harian** — bonus 2 bintang + stiker sekali sehari, dengan hitungan hari beruntun.
+- ⏱️ **Waktu belajar** — laporan menit belajar hari ini + grafik 7 hari terakhir, pengingat istirahat setelah 20 menit.
 - 🔊 **Suara panduan Bahasa Indonesia** (Web Speech API) otomatis di setiap halaman & tombol.
 - 🎵 **Efek suara & musik latar** dari Web Audio API (synthesizer, tanpa file audio eksternal), tombol mute di topbar.
 - 👨‍👩‍👧 **Laporan Orang Tua** (dilindungi *parental gate*: soal penjumlahan acak) — sesi per modul, skor ketepatan, tanggal terakhir, toggle suara, reset progres, tombol pasang aplikasi.
@@ -38,6 +46,12 @@ js/counting.js   # modul Berhitung
 js/tracing.js    # modul Menulis (tracing + penilaian ketepatan)
 js/logic.js      # modul Logika
 js/matching.js   # modul Tarik Garis (mencocokkan pasangan dengan garis)
+js/stories.js    # modul Cerita Bersuara (read-along)
+js/pattern.js    # modul Pola & Urutan
+js/listening.js  # modul Kuis Dengar
+js/maze.js       # modul Labirin (ikuti jalan)
+js/puzzle.js     # modul Puzzle Gambar (4 & 9 potong)
+js/exam.js       # modul Simulasi Masuk SD + sertifikat
 js/app.js        # beranda, buku stiker, laporan orang tua, registrasi SW
 icons/           # 192, 512, maskable 512, apple-touch-icon
 ```

@@ -12,9 +12,25 @@
     { id: 'tarik', ico: '🧩', ttl: 'Tarik Garis', sub: 'Cocokkan pasangan', cls: 'c-teal', say: 'Tarik garis, cocokkan pasangannya' }
   ];
 
+  const EXTRA = [
+    { id: 'cerita', ico: '📖', ttl: 'Cerita', sub: 'Baca bersuara', cls: 'c-pink', say: 'Cerita pendek bersuara' },
+    { id: 'pola', ico: '🔁', ttl: 'Pola', sub: 'Urutan gambar', cls: 'c-blue', say: 'Pola dan urutan' },
+    { id: 'dengar', ico: '🎧', ttl: 'Kuis Dengar', sub: 'Dengar & pilih', cls: 'c-purple', say: 'Kuis dengar' },
+    { id: 'labirin', ico: '🌽', ttl: 'Labirin', sub: 'Ikuti jalan', cls: 'c-green', say: 'Labirin, ikuti jalan' },
+    { id: 'puzzle', ico: '🧩', ttl: 'Puzzle', sub: 'Susun gambar', cls: 'c-yellow', say: 'Puzzle gambar' },
+    { id: 'simulasi', ico: '🎓', ttl: 'Simulasi SD', sub: '10 soal + sertifikat', cls: 'c-orange', say: 'Simulasi masuk sekolah dasar' }
+  ];
+
   const MOD_NAMES = {
-    warna: 'Mewarnai', baca: 'Membaca', hitung: 'Berhitung', tulis: 'Menulis', logika: 'Logika', tarik: 'Tarik Garis'
+    warna: 'Mewarnai', baca: 'Membaca', hitung: 'Berhitung', tulis: 'Menulis', logika: 'Logika', tarik: 'Tarik Garis',
+    cerita: 'Cerita Bersuara', pola: 'Pola & Urutan', dengar: 'Kuis Dengar', labirin: 'Labirin', puzzle: 'Puzzle', simulasi: 'Simulasi SD'
   };
+
+  const todayKey = () => {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  };
+  const fmtDate = (dt) => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
 
   /* ---------- BERANDA ---------- */
   Router.register('home', function (root) {
@@ -23,6 +39,31 @@
       UI.el('h1', { text: 'Halo, teman kecil!' }),
       UI.el('p', { text: 'Mau belajar apa hari ini?' })
     ]));
+
+    /* hadiah harian */
+    const daily = Store.data.daily || (Store.data.daily = { lastClaim: null, streak: 0 });
+    if (daily.lastClaim !== todayKey()) {
+      root.appendChild(UI.el('button', {
+        class: 'gift-banner',
+        onclick: () => {
+          Sound.init(); Sound.pop();
+          const yesterday = fmtDate(new Date(Date.now() - 86400000));
+          daily.streak = daily.lastClaim === yesterday ? (daily.streak || 0) + 1 : 1;
+          daily.lastClaim = todayKey();
+          Store.save();
+          BS.showReward({
+            title: 'Hadiah Harian! 🎁',
+            text: 'Kamu rajin belajar! Hari beruntun: ' + daily.streak + ' hari 🔥',
+            say: 'Selamat! Kamu dapat hadiah harian karena rajin belajar!',
+            stars: 2
+          });
+          Router.go('home');
+        }
+      }, [
+        UI.el('span', { class: 'gift-ico', text: '🎁' }),
+        UI.el('span', { class: 'gift-txt', html: '<b>Hadiah Hari Ini!</b><br>Ketuk untuk membuka' })
+      ]));
+    }
 
     const cards = UI.el('div', { class: 'cards' });
     MODULES.forEach((m, i) => {
@@ -42,6 +83,25 @@
       cards.appendChild(card);
     });
     root.appendChild(cards);
+
+    root.appendChild(UI.el('h3', { class: 'sec-title', text: '🎯 Aktivitas Lain' }));
+    const extraCards = UI.el('div', { class: 'cards extra-cards' });
+    EXTRA.forEach((m, i) => {
+      extraCards.appendChild(UI.el('button', {
+        class: 'card small ' + m.cls,
+        style: { animationDelay: (i * 0.05) + 's' },
+        onclick: () => {
+          Sound.init(); Sound.pop();
+          Voice.speak(m.say);
+          setTimeout(() => Router.go(m.id), 220);
+        }
+      }, [
+        UI.el('span', { class: 'ico', text: m.ico, style: { fontSize: '38px' } }),
+        UI.el('span', { class: 'ttl', text: m.ttl }),
+        UI.el('span', { class: 'sub', text: m.sub })
+      ]));
+    });
+    root.appendChild(extraCards);
 
     const extra = UI.el('div', { class: 'cards', style: { marginTop: '14px', gridTemplateColumns: 'repeat(2,1fr)' } }, [
       UI.el('button', {
@@ -119,6 +179,32 @@
       })
     ]));
 
+    /* waktu belajar */
+    const time = Store.data.time || {};
+    const secToday = (time[todayKey()] && time[todayKey()].__total) || 0;
+    const minToday = Math.round(secToday / 60);
+    let weekHtml = '';
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(Date.now() - i * 86400000);
+      const k = fmtDate(d);
+      const sec = (time[k] && time[k].__total) || 0;
+      const min = Math.round(sec / 60);
+      const pct = Math.min(100, Math.round(sec / 1800 * 100));
+      const lbl = d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric' });
+      weekHtml += `<div class="week-row"><span class="week-lbl">${lbl}</span>` +
+        `<span class="week-bar"><i style="width:${pct}%"></i></span>` +
+        `<span class="week-min">${min ? min + ' mnt' : '-'}</span></div>`;
+    }
+    root.appendChild(UI.el('div', { class: 'panel' }, [
+      UI.el('h3', { text: '⏱️ Waktu Belajar' }),
+      UI.el('div', { class: 'hint', style: { margin: '0 0 10px' }, html:
+        `Hari ini: <b>${minToday} menit</b>` +
+        (secToday >= 1200 ? '<br><b>Sudah 20 menit — ajak anak istirahat sejenak ya.</b>' : '')
+      }),
+      UI.el('div', { html: weekHtml }),
+      UI.el('div', { class: 'hint', style: { margin: '8px 0 0', fontSize: '13px' }, text: '7 hari terakhir (maks. 30 menit per hari)' })
+    ]));
+
     const rows = Object.keys(MOD_NAMES).map(id => {
       const s = stats[id];
       const acc = s && s.total ? Math.round(s.correct / s.total * 100) + '%' : '-';
@@ -192,6 +278,19 @@
       'Aplikasi ini 100% offline, tanpa iklan, tanpa login, dan tidak mengirim data ke mana pun. Semua data tersimpan di perangkat ini.' }));
     Voice.speak('Laporan orang tua');
   });
+
+  /* ---------- Pelacak waktu belajar (tiap 10 detik saat layar aktif) ---------- */
+  function trackTime() {
+    if (document.visibilityState !== 'visible') return;
+    const t = Store.data.time || (Store.data.time = {});
+    const k = todayKey();
+    const day = t[k] || (t[k] = {});
+    const mod = Router.current || 'home';
+    day[mod] = (day[mod] || 0) + 10;
+    day.__total = (day.__total || 0) + 10;
+    Store.save();
+  }
+  setInterval(trackTime, 10000);
 
   /* ---------- Topbar ---------- */
   document.addEventListener('DOMContentLoaded', () => {
