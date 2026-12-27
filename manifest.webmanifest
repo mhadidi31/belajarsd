@@ -1,0 +1,19 @@
+{
+  "name": "Belajar Yuk! - Persiapan Masuk SD",
+  "short_name": "Belajar Yuk!",
+  "description": "Belajar sambil bermain untuk anak usia 5-7 tahun: mewarnai, membaca, berhitung, menulis, dan logika. Ramah anak, tanpa iklan, bisa offline.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff6e5",
+  "theme_color": "#ffd166",
+  "categories": ["education", "kids", "games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

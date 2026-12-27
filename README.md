@@ -1,0 +1,50 @@
+# Belajar Yuk! 🦉
+
+Aplikasi web edukasi interaktif **PWA (Progressive Web App)** untuk anak usia **5–7 tahun** persiapan masuk SD. Mobile-first, berbahasa Indonesia, tanpa iklan, dan bisa dipakai **offline**.
+
+🔗 **Demo:** https://mhadidi31.github.io/belajarsd/
+
+## Fitur
+
+| Modul | Isi |
+|---|---|
+| 🎨 Mewarnai & Menggambar | 7 template SVG (apel, tas sekolah, rumah, kucing, angka 123, huruf ABC, bunga), 12 palet warna, kuas, penghapus, undo, simpan PNG |
+| 📚 Belajar Membaca | 26 huruf + pelafalan, suku kata terbuka (BA-BI-BU-BE-BO dst.), mini-game tebak kata bergambar |
+| 🔢 Belajar Berhitung | Angka 1–20 dengan benda konkret, penjumlahan & pengurangan (hasil ≤ 15), perbandingan lebih banyak / lebih sedikit |
+| ✏️ Menulis & Menebalkan | Tracing garis (lurus, tegak, miring, zig-zag, lengkung, lingkaran), huruf A–Z (kapital & kecil), angka 0–9, dengan penilaian ketepatan |
+| 🧠 Logika & Persiapan Sekolah | 5 bentuk geometri, cocokkan bayangan, waktu (pagi/siang/malam) & kebiasaan baik + kuis |
+
+### Gamifikasi & orang tua
+- ⭐ **Bintang & 24 stiker** — didapat setiap menyelesaikan sesi; dilihat di **Buku Stikerku**.
+- 🔊 **Suara panduan Bahasa Indonesia** (Web Speech API) otomatis di setiap halaman & tombol.
+- 🎵 **Efek suara & musik latar** dari Web Audio API (synthesizer, tanpa file audio eksternal), tombol mute di topbar.
+- 👨‍👩‍👧 **Laporan Orang Tua** (dilindungi *parental gate*: soal penjumlahan acak) — sesi per modul, skor ketepatan, tanggal terakhir, toggle suara, reset progres, tombol pasang aplikasi.
+- 💾 Semua progres (bintang, stiker, statistik) tersimpan di `localStorage` perangkat. Tanpa login, tanpa server, tanpa tracking.
+
+## Teknologi
+HTML + CSS + JavaScript murni (vanilla), tanpa build step dan tanpa dependensi eksternal. Service worker cache-first (`sw.js`) membuat seluruh aplikasi jalan offline setelah kunjungan pertama.
+
+## Struktur
+```
+index.html
+manifest.webmanifest
+sw.js
+css/style.css
+js/core.js       # namespace BS: Store, Sound, Voice, UI, Router, confetti, parental gate
+js/coloring.js   # modul Mewarnai
+js/reading.js    # modul Membaca
+js/counting.js   # modul Berhitung
+js/tracing.js    # modul Menulis (tracing + penilaian ketepatan)
+js/logic.js      # modul Logika
+js/app.js        # beranda, buku stiker, laporan orang tua, registrasi SW
+icons/           # 192, 512, maskable 512, apple-touch-icon
+```
+
+## Menjalankan lokal
+```bash
+python3 -m http.server 8080
+# buka http://localhost:8080
+```
+
+## Lisensi
+MIT — bebas dipakai untuk belajar anak.
