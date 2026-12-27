@@ -110,19 +110,19 @@
             round++;
             Voice.speak('Benar! Itu bayangan ' + s.n);
             optsEl.querySelectorAll('button').forEach(b => b.disabled = true);
-            setTimeout(() => {
+            BS.Timers.after(() => {
               if (round >= TOTAL) {
                 BS.finishSession('logika', correctRounds, TOTAL, {
                   title: 'Hebat!', text: `Kamu benar ${correctRounds} dari ${TOTAL} soal!`,
                   say: 'Hebat! Kamu pintar mencocokkan bentuk!'
                 });
               } else newRound();
-            }, 1000);
+            }, 1600);
           } else {
             btn.classList.add('shake');
             Sound.wrong();
             Voice.speak('Coba lihat lagi ya');
-            setTimeout(() => btn.classList.remove('shake'), 450);
+            BS.Timers.after(() => btn.classList.remove('shake'), 450);
           }
         });
         optsEl.appendChild(btn);
@@ -187,19 +187,19 @@
             round++;
             Voice.speak('Benar!');
             optsEl.querySelectorAll('button').forEach(b => b.disabled = true);
-            setTimeout(() => {
+            BS.Timers.after(() => {
               if (round >= TOTAL) {
                 BS.finishSession('logika', correctRounds, TOTAL, {
                   title: 'Hebat!', text: `Kamu benar ${correctRounds} dari ${TOTAL} soal!`,
                   say: 'Hebat! Kamu siap masuk sekolah dasar!'
                 });
               } else newRound();
-            }, 1000);
+            }, 1600);
           } else {
             btn.classList.add('bad');
             Sound.wrong();
             Voice.speak('Belum tepat, coba lagi ya');
-            setTimeout(() => btn.classList.remove('bad'), 500);
+            BS.Timers.after(() => btn.classList.remove('bad'), 500);
           }
         });
         optsEl.appendChild(btn);

@@ -80,13 +80,13 @@
             blank.classList.add('filled');
             Voice.speak('Benar!');
             opts.querySelectorAll('button').forEach(b => b.disabled = true);
-            setTimeout(next, 900);
+            BS.Timers.after(next, 900);
           } else {
             mistakes++;
             btn.classList.add('bad');
             Sound.wrong();
             Voice.speak('Coba lagi ya');
-            setTimeout(() => btn.classList.remove('bad'), 500);
+            BS.Timers.after(() => btn.classList.remove('bad'), 500);
           }
         });
         opts.appendChild(btn);

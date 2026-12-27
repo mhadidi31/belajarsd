@@ -13,7 +13,7 @@
     { q: 'Sebelum sekolah, kita sebaiknya…', o: ['🎒 Merapikan tas', '📺 Menonton TV', '🛌 Tidur lagi'], a: 0 },
     { q: 'Huruf kecil dari B adalah…', o: ['b', 'd', 'p'], a: 0 },
     { q: 'Angka setelah 7 adalah…', o: ['8', '6', '9'], a: 0 },
-    { q: 'BA + JU = …', o: ['BAJU', 'BATU', 'BABI'], a: 0 },
+    { q: 'BA + JU = …', say: 'BA tambah JU, jadi kata apa?', o: ['BAJU', 'BATU', 'BABI'], a: 0 },
     { q: 'Kelinci suka makan…', o: ['🥕 Wortel', '🧀 Keju', '🦴 Tulang'], a: 0 },
     { q: 'Mana yang lebih banyak: 3 atau 5?', o: ['5', '3', 'Sama saja'], a: 0 }
   ];
@@ -34,7 +34,7 @@
     function start() {
       qs = shuffle(BANK.slice()).slice(0, TOTAL).map(q => {
         const opts = shuffle(q.o.map((t, i) => ({ t, ok: i === q.a })));
-        return { q: q.q, opts };
+        return { q: q.q, say: q.say, opts };
       });
       qn = 0; correct = 0;
       next();
@@ -59,12 +59,12 @@
             Sound.correct();
             grid.querySelectorAll('button').forEach(b => b.disabled = true);
             Voice.speak('Benar!');
-            setTimeout(next, 750);
+            BS.Timers.after(next, 1000);
           } else {
             btn.classList.add('bad');
             Sound.wrong();
             Voice.speak('Belum tepat. Coba pikir lagi ya.');
-            setTimeout(() => btn.classList.remove('bad'), 500);
+            BS.Timers.after(() => btn.classList.remove('bad'), 500);
           }
         });
         grid.appendChild(btn);

@@ -122,7 +122,7 @@
           bar.firstChild.style.width = '100%';
           hint.textContent = '🎉 Kamu berhasil!';
           Voice.speak('Hebat! Kamu berhasil melewati labirin!');
-          setTimeout(() => {
+          BS.Timers.after(() => {
             BS.finishSession('labirin', 1, 1, {
               title: 'Hebat!',
               text: 'Kamu berhasil melewati labirin ' + mz.name + '!',
@@ -137,7 +137,7 @@
         if (nearestDist(mz.pts, p) > 105 && Date.now() - lastWarn > 3500) {
           lastWarn = Date.now();
           hint.textContent = 'Ikuti jalannya ya 😊';
-          setTimeout(() => { if (!done) hint.textContent = 'Mulai dari 🐭 ikuti jalan sampai ke 🧀'; }, 1800);
+          BS.Timers.after(() => { if (!done) hint.textContent = 'Mulai dari 🐭 ikuti jalan sampai ke 🧀'; }, 1800);
         }
       }
 

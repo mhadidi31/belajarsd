@@ -225,7 +225,7 @@
           dl.download = 'belajaryuk-mewarnai.png';
           document.body.appendChild(dl);
           dl.click();
-          setTimeout(() => { URL.revokeObjectURL(dl.href); dl.remove(); }, 3000);
+          BS.Timers.after(() => { URL.revokeObjectURL(dl.href); dl.remove(); }, 3000);
           UI.toast('Gambar tersimpan di galeri/unduhan 📥');
           Sound.correct();
           if (!rewarded) {

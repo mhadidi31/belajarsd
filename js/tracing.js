@@ -196,18 +196,18 @@
       Sound.correct();
       BS.confetti(18);
       const item = cur();
-      Voice.speak('Bagus sekali! ' + item.speak + ' sudah rapi.');
+      Voice.speak('Bagus sekali! Sudah rapi.');
       UI.toast('Bagus! ⭐');
       doneCount++;
       if (!rewarded && doneCount >= 5) {
         rewarded = true;
-        setTimeout(() => {
+        BS.Timers.after(() => {
           BS.finishSession('tulis', 5, 5, {
             title: 'Hebat!', text: 'Tulisanmu makin rapi!', say: 'Hebat! Tulisanmu makin rapi!'
           });
         }, 900);
       } else {
-        setTimeout(() => { if (done) step(1); }, 1400);
+        BS.Timers.after(() => { if (done) step(1); }, 1400);
       }
     }
 

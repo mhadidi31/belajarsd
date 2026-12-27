@@ -63,13 +63,13 @@
             grid.querySelectorAll('button').forEach(b => b.disabled = true);
             const label = UI.el('p', { class: 'hint center', text: target.e + ' ' + target.n, style: { fontSize: '20px', margin: '10px 0 0' } });
             grid.parentElement.appendChild(label);
-            setTimeout(next, 1100);
+            BS.Timers.after(next, 1700);
           } else {
             mistakes++;
             btn.classList.add('bad');
             Sound.wrong();
             Voice.speak('Bukan itu, coba dengar lagi');
-            setTimeout(() => btn.classList.remove('bad'), 500);
+            BS.Timers.after(() => btn.classList.remove('bad'), 500);
           }
         });
         grid.appendChild(btn);

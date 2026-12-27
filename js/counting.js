@@ -52,7 +52,7 @@
       grid.querySelectorAll('.lt').forEach(x => x.classList.remove('sel'));
       grid.children[idx - 1].classList.add('sel');
       Sound.pop();
-      Voice.speak(NUMWORD[n] + '! Ada ' + n + ' ' + (emoji === '⭐' ? 'bintang' : 'benda') + '.');
+      Voice.speak(NUMWORD[n] + '! Ada ' + NUMWORD[n] + ' ' + (emoji === '⭐' ? 'bintang' : 'benda') + '.');
       tapped.add(n);
       if (!rewarded && tapped.size >= 8) {
         rewarded = true;
@@ -148,7 +148,7 @@
             round++;
             Voice.speak('Benar! ' + NUMWORD[ans]);
             optsEl.querySelectorAll('button').forEach(b => b.disabled = true);
-            setTimeout(() => {
+            BS.Timers.after(() => {
               if (round >= TOTAL) {
                 BS.finishSession('hitung', correctRounds, TOTAL, {
                   title: 'Pintar!', text: `Kamu benar ${correctRounds} dari ${TOTAL} soal!`,
@@ -161,7 +161,7 @@
             btn.classList.add('bad');
             Sound.wrong();
             Voice.speak('Belum tepat, coba lagi ya');
-            setTimeout(() => btn.classList.remove('bad'), 500);
+            BS.Timers.after(() => btn.classList.remove('bad'), 500);
           }
         });
         optsEl.appendChild(btn);
@@ -213,7 +213,7 @@
             round++;
             Voice.speak(wantMore ? 'Benar! Ini yang lebih banyak.' : 'Benar! Ini yang lebih sedikit.');
             cards.querySelectorAll('button').forEach(b => b.disabled = true);
-            setTimeout(() => {
+            BS.Timers.after(() => {
               if (round >= TOTAL) {
                 BS.finishSession('hitung', correctRounds, TOTAL, {
                   title: 'Hebat!', text: `Kamu benar ${correctRounds} dari ${TOTAL} soal!`,
@@ -224,7 +224,7 @@
           } else {
             card.classList.add('bad');
             Sound.wrong();
-            setTimeout(() => card.classList.remove('bad'), 500);
+            BS.Timers.after(() => card.classList.remove('bad'), 500);
           }
         });
         cards.appendChild(card);

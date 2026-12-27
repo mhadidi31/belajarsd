@@ -189,7 +189,7 @@
             if (pair.s) Voice.speak('Benar! ' + pair.s);
             solved++;
             if (solved >= pairs.length) {
-              setTimeout(() => {
+              BS.Timers.after(() => {
                 BS.finishSession('tarik', pairs.length, pairs.length + mistakes, {
                   title: 'Hebat!',
                   text: 'Semua garis sudah tersambung dengan benar!',
@@ -204,7 +204,7 @@
             Voice.speak('Belum cocok, coba lagi ya');
             [el, target].forEach(x => {
               x.classList.add('shake');
-              setTimeout(() => x.classList.remove('shake'), 450);
+              BS.Timers.after(() => x.classList.remove('shake'), 450);
             });
           }
         }

@@ -124,7 +124,7 @@
               BS.confetti(14);
               Voice.speak('Benar! Kamu sudah membaca cerita sampai selesai!');
               quizBox.querySelectorAll('button').forEach(b => b.disabled = true);
-              setTimeout(() => {
+              BS.Timers.after(() => {
                 BS.finishSession('cerita', 1, 1, {
                   title: 'Hebat!',
                   text: 'Kamu sudah selesai membaca cerita: ' + story.title,
@@ -136,7 +136,7 @@
               btn.classList.add('bad');
               Sound.wrong();
               Voice.speak('Belum tepat, coba lagi ya');
-              setTimeout(() => btn.classList.remove('bad'), 500);
+              BS.Timers.after(() => btn.classList.remove('bad'), 500);
             }
           });
           opts.appendChild(btn);

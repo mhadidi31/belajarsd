@@ -114,7 +114,7 @@
           selected = null;
           if (slots.querySelectorAll('.pz-slot.filled').length === n * n) {
             BS.confetti(20);
-            setTimeout(() => {
+            BS.Timers.after(() => {
               BS.finishSession('puzzle', 1, 1 + mistakes, {
                 title: 'Puzzle Selesai!',
                 text: 'Kamu berhasil menyusun gambar ' + pic.e + '!',
@@ -127,9 +127,9 @@
           mistakes++;
           Sound.wrong();
           slot.classList.add('bad');
-          setTimeout(() => slot.classList.remove('bad'), 450);
+          BS.Timers.after(() => slot.classList.remove('bad'), 450);
           selected.classList.add('bad');
-          setTimeout(() => selected && selected.classList.remove('bad'), 450);
+          BS.Timers.after(() => selected && selected.classList.remove('bad'), 450);
           Voice.speak('Belum pas, coba tempat lain ya.');
         }
       }

@@ -139,7 +139,7 @@
             Sound.click();
             const b = e.currentTarget;
             b.classList.add('speaking');
-            setTimeout(() => b.classList.remove('speaking'), 600);
+            BS.Timers.after(() => b.classList.remove('speaking'), 600);
             renderBlend(v);
           }
         }));
@@ -235,7 +235,7 @@
               // selesai kata
               if (!wrongThisRound) correctRounds++;
               round++;
-              setTimeout(() => {
+              BS.Timers.after(() => {
                 Voice.speak(word.w + '! Benar sekali!');
                 BS.confetti(14);
                 if (round >= TOTAL) {
@@ -250,7 +250,7 @@
             Sound.wrong();
             wrongThisRound = true;
             btn.classList.add('shake');
-            setTimeout(() => btn.classList.remove('shake'), 450);
+            BS.Timers.after(() => btn.classList.remove('shake'), 450);
           }
         });
         optsEl.appendChild(btn);
