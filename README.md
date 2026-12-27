@@ -25,8 +25,9 @@ Aplikasi web edukasi interaktif **PWA (Progressive Web App)** untuk anak usia **
 - ⭐ **Bintang & 24 stiker** — didapat setiap menyelesaikan sesi; dilihat di **Buku Stikerku**.
 - 🎁 **Hadiah harian** — bonus 2 bintang + stiker sekali sehari, dengan hitungan hari beruntun.
 - ⏱️ **Waktu belajar** — laporan menit belajar hari ini + grafik 7 hari terakhir, pengingat istirahat setelah 20 menit.
-- 🔊 **Suara panduan Bahasa Indonesia** (Web Speech API) otomatis di setiap halaman & tombol.
+- 🔊 **Suara panduan Bahasa Indonesia** — 70+ klip suara anak (perempuan, ceria) yang direkam sebelumnya (MP3, jalan offline) untuk kalimat-kalimat utama; kalimat lain memakai Web Speech API dengan nada anak sebagai cadangan.
 - 🎵 **Efek suara & musik latar** dari Web Audio API (synthesizer, tanpa file audio eksternal), tombol mute di topbar.
+- 🎨 **Tampilan buku gambar** — font bulat Baloo 2 (di-host sendiri), latar langit–bukit–matahari beranimasi, kartu warna-warni seperti tempelan kertas, stiker bintang, dan konfeti.
 - 👨‍👩‍👧 **Laporan Orang Tua** (dilindungi *parental gate*: soal penjumlahan acak) — sesi per modul, skor ketepatan, tanggal terakhir, toggle suara, reset progres, tombol pasang aplikasi.
 - 💾 Semua progres (bintang, stiker, statistik) tersimpan di `localStorage` perangkat. Tanpa login, tanpa server, tanpa tracking.
 
@@ -39,6 +40,8 @@ index.html
 manifest.webmanifest
 sw.js
 css/style.css
+audio/           # 72 klip suara anak (MP3, ±1,8 MB) — ikut di-cache service worker
+fonts/           # Baloo 2 600/700/800 (woff2, di-host sendiri)
 js/core.js       # namespace BS: Store, Sound, Voice, UI, Router, confetti, parental gate
 js/coloring.js   # modul Mewarnai
 js/reading.js    # modul Membaca

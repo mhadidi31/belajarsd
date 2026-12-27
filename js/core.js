@@ -176,35 +176,145 @@
     }
   };
 
-  /* ---------- Suara Bicara (Web Speech API Bahasa Indonesia) ---------- */
+  /* ---------- Suara Bicara (klip suara anak + Web Speech API cadangan) ---------- */
+  const CLIPS = {
+    'Halo teman kecil! Mau belajar apa hari ini? Pilih gambar ya.': 'audio/halo.mp3',
+    'Ayo mewarnai! Pilih warna kesukaanmu.': 'audio/mewarnai.mp3',
+    'Belajar membaca': 'audio/baca.mp3',
+    'Belajar berhitung': 'audio/hitung.mp3',
+    'Menulis dan menebalkan garis': 'audio/tulis.mp3',
+    'Logika, bentuk, dan persiapan sekolah': 'audio/logika.mp3',
+    'Tarik garis, cocokkan pasangannya': 'audio/tarik.mp3',
+    'Cerita pendek bersuara': 'audio/cerita.mp3',
+    'Pola dan urutan': 'audio/pola.mp3',
+    'Kuis dengar': 'audio/dengar.mp3',
+    'Labirin, ikuti jalan': 'audio/labirin.mp3',
+    'Puzzle gambar': 'audio/puzzle.mp3',
+    'Simulasi masuk sekolah dasar': 'audio/simulasi.mp3',
+    'Ini buku stikermu. Kumpulkan semua stiker dengan rajin belajar!': 'audio/stiker.mp3',
+    'Benar! Hebat sekali!': 'audio/benar.mp3',
+    'Hebat! Kamu berhasil!': 'audio/hebat.mp3',
+    'Belum tepat, coba lagi ya': 'audio/coba.mp3',
+    'Selamat! Kamu dapat satu bintang dan stiker baru!': 'audio/reward.mp3',
+    'Laporan orang tua': 'audio/orangtua.mp3',
+    'Ayo menulis! Tebalkan garis putus-putus dengan jarimu.': 'audio/ayo_tulis.mp3',
+    'Ayo kenal huruf! Sentuh huruf untuk mendengar bunyinya.': 'audio/ayo_huruf.mp3',
+    'Ayo kenal bentuk! Sentuh bentuknya.': 'audio/ayo_bentuk.mp3',
+    'Kamu sudah di halaman utama': 'audio/home.mp3',
+    'Suara panduan aktif': 'audio/suara_on.mp3',
+    'Musik dinyalakan': 'audio/musik_on.mp3',
+    'Musik dimatikan': 'audio/musik_off.mp3',
+    'Ini sertifikatmu. Bagus sekali!': 'audio/sertifikat.mp3',
+    'Hebat! Kamu berhasil melewati labirin!': 'audio/labirin_ok.mp3',
+    'Kamu dapat satu bintang!': 'audio/bintang.mp3',
+    'Ayo kita mulai! Semangat belajar ya!': 'audio/ayo_mulai.mp3',
+    'Buku stikerku': 'audio/c01.mp3',
+    'Stiker ini belum ada. Ayo belajar lagi untuk mendapatkannya!': 'audio/c02.mp3',
+    'Selamat! Kamu dapat hadiah harian karena rajin belajar!': 'audio/c03.mp3',
+    'Kuas untuk menggambar': 'audio/c05.mp3',
+    'Penghapus': 'audio/c06.mp3',
+    'Menyimpan gambar': 'audio/c07.mp3',
+    'Keren! Kamu pintar mewarnai!': 'audio/c08.mp3',
+    'Keren! Gambar kamu sudah tersimpan!': 'audio/c09.mp3',
+    'Ayo kenal angka satu sampai dua puluh. Sentuh angkanya!': 'audio/c10.mp3',
+    'Hebat! Kamu sudah kenal banyak angka!': 'audio/c11.mp3',
+    'Pintar! Kamu jago berhitung!': 'audio/c12.mp3',
+    'Benar!': 'audio/c14.mp3',
+    'Belum tepat. Coba pikir lagi ya.': 'audio/c15.mp3',
+    'Bukan itu, coba dengar lagi': 'audio/c16.mp3',
+    'Hebat! Kamu mendengar dengan baik!': 'audio/c17.mp3',
+    'Coba lihat lagi ya': 'audio/c18.mp3',
+    'Hebat! Kamu sudah kenal semua bentuk!': 'audio/c19.mp3',
+    'Hebat! Kamu siap masuk sekolah dasar!': 'audio/c21.mp3',
+    'Belum cocok, coba lagi ya': 'audio/c22.mp3',
+    'Cocokkan angka dengan jumlah bintangnya!': 'audio/c23.mp3',
+    'Cocokkan bentuk dengan bendanya!': 'audio/c24.mp3',
+    'Cocokkan hewan dengan makanannya!': 'audio/c25.mp3',
+    'Cocokkan huruf besar dengan huruf kecilnya!': 'audio/c26.mp3',
+    'Cocokkan warna dengan bendanya!': 'audio/c27.mp3',
+    'Hebat! Semua pasangan sudah cocok! Kamu dapat bintang!': 'audio/c28.mp3',
+    'Ikuti jalan dari tikus sampai keju. Tarik jarimu pelan-pelan ya.': 'audio/c29.mp3',
+    'Hebat! Kamu dapat bintang karena pintar melewati labirin!': 'audio/c30.mp3',
+    'Coba lagi ya': 'audio/c31.mp3',
+    'Apa lanjutan polanya?': 'audio/c32.mp3',
+    'Hebat! Kamu pintar melihat pola!': 'audio/c33.mp3',
+    'Sekarang ketuk tempatnya.': 'audio/c34.mp3',
+    'Pilih potongan dulu ya.': 'audio/c35.mp3',
+    'Belum pas, coba tempat lain ya.': 'audio/c36.mp3',
+    'Susun potongan gambar jadi gambar utuh. Ketuk potongan lalu ketuk tempatnya.': 'audio/c37.mp3',
+    'Hebat! Gambarnya sudah jadi! Kamu dapat bintang!': 'audio/c38.mp3',
+    'Tebak kata. Pilih suku kata untuk melengkapi kata.': 'audio/c40.mp3',
+    'Hebat! Kamu sudah kenal banyak huruf!': 'audio/c41.mp3',
+    'Hebat! Kamu sudah bisa membaca!': 'audio/c42.mp3',
+    'Pilih cerita. Sentuh gambarnya ya.': 'audio/c43.mp3',
+    'Benar! Kamu sudah membaca cerita sampai selesai!': 'audio/c44.mp3',
+    'Hebat! Kamu dapat bintang karena sudah membaca cerita!': 'audio/c45.mp3',
+    'Hebat! Tulisanmu makin rapi!': 'audio/c46.mp3',
+    'Hebat! Kamu bisa membandingkan banyak benda!': 'audio/c43.mp3',
+    'Ayo belajar suku kata. Pilih huruf, lalu pilih vokal.': 'audio/c44.mp3',
+    'Sentuh gambar untuk mewarnai': 'audio/c45.mp3',
+    'Hebat! Kamu pintar mencocokkan bentuk!': 'audio/c46.mp3'
+  };
+
   const Voice = {
     voice: null,
+    audio: null,
+    clips: CLIPS,
     supported: typeof window !== 'undefined' && 'speechSynthesis' in window,
     init() {
       if (!this.supported) return;
       const pick = () => {
         const vs = speechSynthesis.getVoices() || [];
-        this.voice = vs.find(v => /^id[-_]/i.test(v.lang)) ||
-                     vs.find(v => /indones/i.test(v.name)) || null;
+        const id = vs.filter(v => /^id[-_]/i.test(v.lang) || /indones/i.test(v.name));
+        /* utamakan suara Google/Damayanti yang paling natural & jernih */
+        this.voice = id.find(v => /google/i.test(v.name)) ||
+                     id.find(v => /damayanti|gadis|siti/i.test(v.name)) ||
+                     id[0] || null;
       };
       pick();
       speechSynthesis.onvoiceschanged = pick;
     },
+    preload() {
+      Object.keys(CLIPS).forEach(k => { const a = new Audio(); a.preload = 'auto'; a.src = CLIPS[k]; });
+    },
     speak(text, opts) {
-      if (!this.supported || !Store.data.settings.voice) return;
+      if (!Store.data.settings.voice) return;
       opts = opts || {};
+      const key = String(text || '').trim();
+      let clip = CLIPS[key];
+      if (!clip) {
+        /* kalau kalimatnya dinamis (mis. "Benar! Itu bayangan ..."), pakai klip terpanjang yang cocok awalnya */
+        let best = '';
+        Object.keys(CLIPS).forEach(k => { if (k.length >= 12 && key.indexOf(k) === 0 && k.length > best.length) best = k; });
+        if (best) clip = CLIPS[best];
+      }
+      this.stop();
+      if (clip) {
+        try {
+          this.audio = new Audio(clip);
+          const p = this.audio.play();
+          if (p && p.catch) p.catch(() => { this._tts(key, opts); });
+          return;
+        } catch (e) {}
+      }
+      this._tts(key, opts);
+    },
+    _tts(text, opts) {
+      if (!this.supported || !text) return;
       try {
         speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'id-ID';
         if (this.voice) u.voice = this.voice;
-        u.rate = opts.rate || 0.92;
-        u.pitch = opts.pitch || 1.12;
+        /* suara ceria seperti anak-anak: nada lebih tinggi, tempo santai */
+        u.rate = opts.rate || 0.98;
+        u.pitch = opts.pitch || 1.4;
         u.volume = 1;
         speechSynthesis.speak(u);
       } catch (e) {}
     },
     stop() {
+      if (this.audio) { try { this.audio.pause(); } catch (e) {} this.audio = null; }
       if (this.supported) { try { speechSynthesis.cancel(); } catch (e) {} }
     }
   };
@@ -291,7 +401,7 @@
     Store.addStar(opts.stars || 1);
     Sound.cheer();
     confetti(30);
-    Voice.speak(opts.say || 'Hebat! Kamu berhasil! Dapat satu bintang dan stiker baru!');
+    Voice.speak(opts.say || 'Selamat! Kamu dapat satu bintang dan stiker baru!');
 
     const ov = overlay();
     UI.clear(ov);
@@ -413,6 +523,7 @@
     const unlock = () => {
       Sound.init();
       if (Store.data.settings.music) Sound.startMusic();
+      if (Voice.preload) Voice.preload();
       document.removeEventListener('pointerdown', unlock);
     };
     document.addEventListener('pointerdown', unlock, { once: true });

@@ -5,23 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Belajar Yuk! - Persiapan Masuk SD</title>
 <meta name="description" content="Aplikasi belajar interaktif ramah anak usia 5-7 tahun: mewarnai, membaca, berhitung, menulis, dan logika. Gratis, tanpa iklan, bisa offline.">
-<meta name="theme-color" content="#ffd166">
+<meta name="theme-color" content="#7fd0ff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Belajar Yuk!">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/baloo2-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="scene" aria-hidden="true">
+  <div class="scene-sky"></div>
+  <div class="sun"></div>
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+  <div class="cloud c3"></div>
+  <span class="floaty f1">🎈</span>
+  <span class="floaty f2">🦋</span>
+  <span class="floaty f3">🌈</span>
+  <span class="floaty f4">⭐</span>
+  <div class="hills">
+    <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
+      <path d="M0,120 C160,60 300,150 480,110 C660,70 800,140 980,100 C1160,60 1300,130 1440,90 L1440,180 L0,180 Z" fill="#8fdc6a"/>
+      <path d="M0,150 C200,110 380,170 620,140 C860,110 1100,170 1440,130 L1440,180 L0,180 Z" fill="#63c24b"/>
+    </svg>
+  </div>
+</div>
 <div id="app">
   <header id="topbar">
-    <button id="btn-home" class="tb-btn" aria-label="Beranda" title="Beranda">🏠</button>
+    <button id="btn-home" class="tb-btn tb-home" aria-label="Beranda" title="Beranda">🏠</button>
     <button id="btn-stars" class="tb-stars" aria-label="Bintangku" title="Bintangku"><span class="star-ico">⭐</span><span id="star-count">0</span></button>
     <div class="tb-right">
-      <button id="btn-sticker" class="tb-btn" aria-label="Buku Stikerku" title="Buku Stikerku">📖</button>
-      <button id="btn-music" class="tb-btn" aria-label="Musik" title="Musik">🎵</button>
+      <button id="btn-sticker" class="tb-btn tb-sticker" aria-label="Buku Stikerku" title="Buku Stikerku">📖</button>
+      <button id="btn-music" class="tb-btn tb-music" aria-label="Musik" title="Musik">🎵</button>
       <button id="btn-parent" class="tb-btn tb-parent" aria-label="Menu Orang Tua" title="Menu Orang Tua">⚙️</button>
     </div>
   </header>

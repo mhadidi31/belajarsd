@@ -4,7 +4,7 @@
   const { UI, Sound, Voice, Store, Router } = BS;
 
   const MODULES = [
-    { id: 'warna', ico: '🎨', ttl: 'Mewarnai', sub: 'Warna & gambar', cls: 'c-pink', say: 'Mewarnai dan menggambar' },
+    { id: 'warna', ico: '🎨', ttl: 'Mewarnai', sub: 'Warna & gambar', cls: 'c-pink', say: 'Ayo mewarnai! Pilih warna kesukaanmu.' },
     { id: 'baca', ico: '📚', ttl: 'Membaca', sub: 'Huruf & suku kata', cls: 'c-blue', say: 'Belajar membaca' },
     { id: 'hitung', ico: '🔢', ttl: 'Berhitung', sub: 'Angka & hitungan', cls: 'c-yellow', say: 'Belajar berhitung' },
     { id: 'tulis', ico: '✏️', ttl: 'Menulis', sub: 'Menebalkan garis', cls: 'c-green', say: 'Menulis dan menebalkan garis' },
@@ -34,11 +34,15 @@
 
   /* ---------- BERANDA ---------- */
   Router.register('home', function (root) {
-    root.appendChild(UI.el('div', { class: 'home-hero' }, [
-      UI.el('div', { class: 'mascot', text: '🦉' }),
-      UI.el('h1', { text: 'Halo, teman kecil!' }),
-      UI.el('p', { text: 'Mau belajar apa hari ini?' })
-    ]));
+    const hero = UI.el('div', { class: 'home-hero' }, [
+      UI.el('div', { class: 'hero-badge' }, [UI.el('div', { class: 'mascot', text: '🦉' })]),
+      UI.el('h1', { class: 'hero-title', 'aria-label': 'Belajar Yuk!' },
+        'Belajar Yuk!'.split('').map((ch, i) =>
+          UI.el('span', { text: ch === ' ' ? '\u00A0' : ch, style: { animationDelay: (0.02 + i * 0.04) + 's' } })
+        )),
+      UI.el('p', { class: 'hero-sub', text: 'Halo, teman kecil! Mau belajar apa hari ini?' })
+    ]);
+    root.appendChild(hero);
 
     /* hadiah harian */
     const daily = Store.data.daily || (Store.data.daily = { lastClaim: null, streak: 0 });

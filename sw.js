@@ -1,9 +1,15 @@
 /* Service Worker: cache-first agar aplikasi bisa dipakai offline */
-const CACHE = 'belajarsd-v3';
+const CACHE = 'belajarsd-v4';
+const AUDIO = [
+  'halo','mewarnai','baca','hitung','tulis','logika','tarik','cerita','pola','dengar','labirin','puzzle','simulasi','stiker','benar','hebat','coba','reward','orangtua','ayo_tulis','ayo_huruf','ayo_bentuk','home','suara_on','musik_on','musik_off','sertifikat','labirin_ok','bintang','ayo_mulai','c01','c02','c03','c05','c06','c07','c08','c09','c10','c11','c12','c14','c15','c16','c17','c18','c19','c21','c22','c23','c24','c25','c26','c27','c28','c29','c30','c31','c32','c33','c34','c35','c36','c37','c38','c40','c41','c42','c43','c43','c44','c44','c45','c45','c46','c46'
+].map(n => './audio/' + n + '.mp3');
 const ASSETS = [
   './',
   './index.html',
   './css/style.css',
+  './fonts/baloo2-600.woff2',
+  './fonts/baloo2-700.woff2',
+  './fonts/baloo2-800.woff2',
   './js/core.js',
   './js/coloring.js',
   './js/reading.js',
@@ -23,7 +29,7 @@ const ASSETS = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png'
-];
+].concat(AUDIO);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
