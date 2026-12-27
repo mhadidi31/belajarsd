@@ -153,10 +153,40 @@
     const btnPrint = UI.el('button', { class: 'm-tool', text: '🖨️', title: 'Cetak', onclick: () => printPage(pageUrl(it, page)) });
     const linkDl = UI.el('a', { class: 'm-tool', href: pageUrl(it, 1), download: it.i + '-' + it.t + '.webp', title: 'Simpan gambar', text: '⬇️' });
 
+    /* lompat halaman (untuk buku yang halamannya banyak) */
+    const jumpGrid = UI.el('div', { class: 'm-jump-grid' });
+    const jumpWrap = UI.el('div', { class: 'm-jump', hidden: 'hidden' }, [jumpGrid]);
+    let jumpBuilt = false;
+    const btnJump = UI.el('button', { class: 'm-tool', text: '🔢', title: 'Lompat ke halaman', onclick: () => toggleJump() });
+
+    function buildJump() {
+      if (jumpBuilt) return;
+      jumpBuilt = true;
+      for (let n = 1; n <= total; n++) {
+        jumpGrid.appendChild(UI.el('button', {
+          class: 'm-jnum', text: String(n),
+          onclick: () => { toggleJump(false); go(n); }
+        }));
+      }
+    }
+    function markJump() {
+      jumpGrid.querySelectorAll('.m-jnum').forEach(b => b.classList.toggle('cur', Number(b.textContent) === page));
+      const cur = jumpGrid.querySelector('.m-jnum.cur');
+      if (cur) cur.scrollIntoView({ block: 'nearest' });
+    }
+    function toggleJump(force) {
+      buildJump();
+      const show = force === undefined ? jumpWrap.hasAttribute('hidden') : force;
+      if (show) { jumpWrap.removeAttribute('hidden'); markJump(); jumpWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      else jumpWrap.setAttribute('hidden', 'hidden');
+      btnJump.classList.toggle('on', show);
+    }
+
     root.appendChild(UI.el('div', { class: 'm-viewer' }, [
       stage,
       UI.el('div', { class: 'm-controls' }, [btnPrev, counter, btnNext]),
-      UI.el('div', { class: 'm-tools' }, [btnZoom, btnPrint, linkDl])
+      UI.el('div', { class: 'm-tools' }, [btnZoom, btnJump, btnPrint, linkDl]),
+      jumpWrap
     ]));
 
     root.appendChild(UI.el('p', { class: 'hint center', text: cat.ttl + ' · ' + total + ' halaman · geser untuk pindah halaman' }));
@@ -166,6 +196,7 @@
       page = n;
       img.src = pageUrl(it, page);
       counter.textContent = page + ' / ' + total;
+      if (jumpBuilt) markJump();
       linkDl.href = pageUrl(it, page);
       linkDl.setAttribute('download', it.i + '-hal' + page + '.webp');
       btnPrev.disabled = page === 1;
