@@ -18,12 +18,13 @@
     { id: 'dengar', ico: '🎧', ttl: 'Kuis Dengar', sub: 'Dengar & pilih', cls: 'c-purple', say: 'Kuis dengar' },
     { id: 'labirin', ico: '🌽', ttl: 'Labirin', sub: 'Ikuti jalan', cls: 'c-green', say: 'Labirin, ikuti jalan' },
     { id: 'puzzle', ico: '🧩', ttl: 'Puzzle', sub: 'Susun gambar', cls: 'c-yellow', say: 'Puzzle gambar' },
-    { id: 'simulasi', ico: '🎓', ttl: 'Simulasi SD', sub: '10 soal + sertifikat', cls: 'c-orange', say: 'Simulasi masuk sekolah dasar' }
+    { id: 'simulasi', ico: '🎓', ttl: 'Simulasi SD', sub: '10 soal + sertifikat', cls: 'c-orange', say: 'Simulasi masuk sekolah dasar' },
+    { id: 'materi', ico: '📄', ttl: 'Lembar Kerja', sub: 'Materi & flashcard', cls: 'c-teal', say: 'Lembar kerja dan flashcard' }
   ];
 
   const MOD_NAMES = {
     warna: 'Mewarnai', baca: 'Membaca', hitung: 'Berhitung', tulis: 'Menulis', logika: 'Logika', tarik: 'Tarik Garis',
-    cerita: 'Cerita Bersuara', pola: 'Pola & Urutan', dengar: 'Kuis Dengar', labirin: 'Labirin', puzzle: 'Puzzle', simulasi: 'Simulasi SD'
+    cerita: 'Cerita Bersuara', pola: 'Pola & Urutan', dengar: 'Kuis Dengar', labirin: 'Labirin', puzzle: 'Puzzle', simulasi: 'Simulasi SD', materi: 'Lembar Kerja'
   };
 
   const todayKey = () => {
