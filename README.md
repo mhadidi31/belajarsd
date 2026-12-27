@@ -13,6 +13,7 @@ Aplikasi web edukasi interaktif **PWA (Progressive Web App)** untuk anak usia **
 | 🔢 Belajar Berhitung | Angka 1–20 dengan benda konkret, penjumlahan & pengurangan (hasil ≤ 15), perbandingan lebih banyak / lebih sedikit |
 | ✏️ Menulis & Menebalkan | Tracing garis (lurus, tegak, miring, zig-zag, lengkung, lingkaran), huruf A–Z (kapital & kecil), angka 0–9, dengan penilaian ketepatan |
 | 🧠 Logika & Persiapan Sekolah | 5 bentuk geometri, cocokkan bayangan, waktu (pagi/siang/malam) & kebiasaan baik + kuis |
+| 🧩 Tarik Garis | Cocokkan pasangan dengan menarik garis: angka↔jumlah bintang, bentuk↔benda, hewan↔makanan, huruf besar↔kecil, warna↔benda |
 
 ### Gamifikasi & orang tua
 - ⭐ **Bintang & 24 stiker** — didapat setiap menyelesaikan sesi; dilihat di **Buku Stikerku**.
@@ -36,6 +37,7 @@ js/reading.js    # modul Membaca
 js/counting.js   # modul Berhitung
 js/tracing.js    # modul Menulis (tracing + penilaian ketepatan)
 js/logic.js      # modul Logika
+js/matching.js   # modul Tarik Garis (mencocokkan pasangan dengan garis)
 js/app.js        # beranda, buku stiker, laporan orang tua, registrasi SW
 icons/           # 192, 512, maskable 512, apple-touch-icon
 ```

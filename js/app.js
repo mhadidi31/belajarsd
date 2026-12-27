@@ -8,11 +8,12 @@
     { id: 'baca', ico: '📚', ttl: 'Membaca', sub: 'Huruf & suku kata', cls: 'c-blue', say: 'Belajar membaca' },
     { id: 'hitung', ico: '🔢', ttl: 'Berhitung', sub: 'Angka & hitungan', cls: 'c-yellow', say: 'Belajar berhitung' },
     { id: 'tulis', ico: '✏️', ttl: 'Menulis', sub: 'Menebalkan garis', cls: 'c-green', say: 'Menulis dan menebalkan garis' },
-    { id: 'logika', ico: '🧠', ttl: 'Logika', sub: 'Bentuk & sekolah', cls: 'c-purple', say: 'Logika, bentuk, dan persiapan sekolah' }
+    { id: 'logika', ico: '🧠', ttl: 'Logika', sub: 'Bentuk & sekolah', cls: 'c-purple', say: 'Logika, bentuk, dan persiapan sekolah' },
+    { id: 'tarik', ico: '🧩', ttl: 'Tarik Garis', sub: 'Cocokkan pasangan', cls: 'c-teal', say: 'Tarik garis, cocokkan pasangannya' }
   ];
 
   const MOD_NAMES = {
-    warna: 'Mewarnai', baca: 'Membaca', hitung: 'Berhitung', tulis: 'Menulis', logika: 'Logika'
+    warna: 'Mewarnai', baca: 'Membaca', hitung: 'Berhitung', tulis: 'Menulis', logika: 'Logika', tarik: 'Tarik Garis'
   };
 
   /* ---------- BERANDA ---------- */

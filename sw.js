@@ -1,5 +1,5 @@
 /* Service Worker: cache-first agar aplikasi bisa dipakai offline */
-const CACHE = 'belajarsd-v1';
+const CACHE = 'belajarsd-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS = [
   './js/counting.js',
   './js/tracing.js',
   './js/logic.js',
+  './js/matching.js',
   './js/app.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
